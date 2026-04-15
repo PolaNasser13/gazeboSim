@@ -1,0 +1,1 @@
+/home/pola-nasser13/simulation/build/ugv_rover/ament_cmake_environment_hooks/local_setup.sh

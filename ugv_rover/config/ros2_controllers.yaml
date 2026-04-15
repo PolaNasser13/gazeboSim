@@ -1,0 +1,31 @@
+# ros2_controllers.yaml  (unchanged – already correct)
+controller_manager:
+  ros__parameters:
+    update_rate: 50   # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    steering_controller:
+      type: position_controllers/JointGroupPositionController
+
+    wheel_velocity_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+steering_controller:
+  ros__parameters:
+    joints:
+      - steering1_joint
+      - steering2_joint
+      - steering3_joint
+      - steering4_joint
+    interface_name: position
+
+wheel_velocity_controller:
+  ros__parameters:
+    joints:
+      - wheel1_joint
+      - wheel2_joint
+      - wheel3_joint
+      - wheel4_joint
+    interface_name: velocity

@@ -1,0 +1,39 @@
+# ros2_controllers.yaml
+# Used by: gazebo_ros2_control plugin (referenced in ugv_rover.urdf <gazebo> tag)
+# Controllers:
+#   joint_state_broadcaster  – publishes /joint_states
+#   steering_controller      – position control for 4 steering joints
+#   wheel_velocity_controller – velocity control for 4 drive wheels
+
+controller_manager:
+  ros__parameters:
+    update_rate: 50   # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    steering_controller:
+      type: position_controllers/JointGroupPositionController
+
+    wheel_velocity_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+# ── Steering: position commands ───────────────────────────────────────────────
+steering_controller:
+  ros__parameters:
+    joints:
+      - steering1_joint
+      - steering2_joint
+      - steering3_joint
+      - steering4_joint
+    interface_name: position
+
+# ── Drive wheels: velocity commands ──────────────────────────────────────────
+wheel_velocity_controller:
+  ros__parameters:
+    joints:
+      - wheel1_joint
+      - wheel2_joint
+      - wheel3_joint
+      - wheel4_joint   # FIX: renamed from wheel_joint
+    interface_name: velocity

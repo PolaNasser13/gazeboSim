@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UGV Rover URDF – Fixed v2
+     Changes vs previous version:
+       1. LiDAR sensor type: "ray" → "gpu_lidar"  (Gazebo Sim / Harmonic uses gpu_lidar)
+       2. LiDAR sensor: added <topic> and <gz_frame_id> so bridge can find it
+       3. IMU sensor:   added <topic> so bridge can find it
+       4. Added dummy root link workaround: footprint link + fixed joint
+          so KDL stops complaining about root-link inertia
+-->
+<robot name="ugv_rover">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FOOTPRINT (dummy root – fixes KDL root-inertia warning)
+  ═══════════════════════════════════════════════════════════ -->
+  <link name="footprint" />
+
+  <joint name="footprint_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="footprint" />
+    <child  link="base_link" />
+  </joint>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       BASE LINK
+  ═══════════════════════════════════════════════════════════ -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.00651284248495909 -1.49546784478094E-06 0.108010089457282"
+              rpy="0 0 0" />
+      <mass value="17.965613818979" />
+      <inertia ixx="0.0928696242055625"
+               ixy="2.14117200157001E-07"
+               ixz="0.00218183490707394"
+               iyy="0.0718717717186719"
+               iyz="-1.90278531535094E-08"
+               izz="0.132092102977951" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://ugv_rover/meshes/base_link.STL" />
+      </geometry>
+      <material name="gray">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0065 0 0.108" rpy="0 0 0" />
+      <geometry>
+        <box size="0.70 0.62 0.22" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FRONT-RIGHT MODULE  (steering1 / wheel1)
+  ═══════════════════════════════════════════════════════════ -->
+  <link name="steering1_Link">
+    <inertial>
+      <origin xyz="0.0449923460351124 -0.00843975034438078 -0.14265264959701"
+              rpy="0 0 0" />
+      <mass value="1.1397457343073" />
+      <inertia ixx="0.00203776865817412"
+               ixy="2.37294549455243E-07"
+               ixz="-7.21921002347989E-11"
+               iyy="0.00344924809017864"
+               iyz="-5.78848424717233E-05"
+               izz="0.00178774821772449" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://ugv_rover/meshes/steering1_Link.STL" />
+      </geometry>
+      <material name="gray"><color rgba="0.752941 0.752941 0.752941 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.08" rpy="0 0 0" />
+      <geometry><box size="0.12 0.10 0.16" /></geometry>
+    </collision>
+  </link>
+
+  <joint name="steering1_joint" type="revolute">
+    <origin xyz="0.34672 0.2949 0.041107" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child  link="steering1_Link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="10.0" velocity="3.14" />
+    <dynamics damping="0.5" friction="0.1" />
+  </joint>
+
+  <link name="wheel1_Link">
+    <inertial>
+      <origin xyz="7.35528460763663E-06 0.0803848440550642 6.5084948507127E-05"
+              rpy="0 0 0" />
+      <mass value="0.79712435736063" />
+      <inertia ixx="0.00167163957624574"
+               ixy="1.92378414587165E-07"
+               ixz="4.5376952722467E-10"
+               iyy="0.00309189997526372"
+               iyz="-2.93108599585158E-08"
+               izz="0.00167168540421017" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://ugv_rover/meshes/wheel1_Link.STL" />
+      </geometry>
+      <material name="wheel_blue"><color rgba="0.792157 0.819608 0.933333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.088 0" rpy="1.5708 0 0" />
+      <geometry><cylinder radius="0.088" length="0.06" /></geometry>
+    </collision>
+  </link>
+
+  <joint name="wheel1_joint" type="continuous">
+    <origin xyz="0.0450000000000008 -0.0781999999999996 -0.153784504367666"
+            rpy="0 0 0" />
+    <parent link="steering1_Link" />
+    <child  link="wheel1_Link" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.1" friction="0.05" />
+  </joint>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       REAR-RIGHT MODULE  (steering2 / wheel2)
+  ═══════════════════════════════════════════════════════════ -->
+  <link name="steering2_Link">
+    <inertial>
+      <origin xyz="-0.0449923460327089 -0.0084445874028627 -0.14265971879707"
+              rpy="0 0 0" />
+      <mass value="1.13974573497961" />
+      <inertia ixx="0.00203776866090492"
+               ixy="-2.37969193106359E-07"
+               ixz="1.09807991420161E-09"
+               iyy="0.00344924809286885"
+               iyz="-5.77944388905537E-05"
+               izz="0.0017877482177858" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://ugv_rover/meshes/steering2_Link.STL" />
+      </geometry>
+      <material name="gray"><color rgba="0.752941 0.752941 0.752941 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.08" rpy="0 0 0" />
+      <geometry><box size="0.12 0.10 0.16" /></geometry>
+    </collision>
+  </link>
+
+  <joint name="steering2_joint" type="revolute">
+    <origin xyz="-0.34672 0.2949 0.041107" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child  link="steering2_Link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="10.0" velocity="3.14" />
+    <dynamics damping="0.5" friction="0.1" />
+  </joint>
+
+  <link name="wheel2_Link">
+    <inertial>
+      <origin xyz="-7.35528113182671E-06 0.0803848440468848 5.4191289947686E-05"
+              rpy="0 0 0" />
+      <mass value="0.797124358032935" />
+      <inertia ixx="0.00167163957897654"
+               ixy="-1.92378395438684E-07"
+               ixz="4.53951367414095E-10"
+               iyy="0.00309189997795394"
+               iyz="2.9310540989021E-08"
+               izz="0.00167168540427148" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://ugv_rover/meshes/wheel2_Link.STL" />
+      </geometry>
+      <material name="wheel_blue"><color rgba="0.792157 0.819608 0.933333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.088 0" rpy="1.5708 0 0" />
+      <geometry><cylinder radius="0.088" length="0.06" /></geometry>
+    </collision>
+  </link>
+
+  <joint name="wheel2_joint" type="continuous">
+    <origin xyz="-0.045000000000017 -0.0782000000000192 -0.153783713998992"
+            rpy="0 0 0" />
+    <parent link="steering2_Link" />
+    <child  link="wheel2_Link" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.1" friction="0.05" />
+  </joint>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FRONT-LEFT MODULE  (steering3 / wheel3)
+  ═══════════════════════════════════════════════════════════ -->
+  <link name="steering3_Link">
+    <inertial>
+      <origin xyz="0.0449923460366455 0.00844458739447729 -0.14265971884651"
+              rpy="0 0 0" />
+      <mass value="1.13974573576117" />
+      <inertia ixx="0.00203776866420715"
+               ixy="-2.37969179169118E-07"
+               ixz="-1.0977909440435E-09"
+               iyy="0.00344924809594557"
+               iyz="5.77944387016799E-05"
+               izz="0.00178774821795415" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://ugv_rover/meshes/steering3_Link.STL" />
+      </geometry>
+      <material name="light_blue"><color rgba="0.866667 0.909804 1.0 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.08" rpy="0 0 0" />
+      <geometry><box size="0.12 0.10 0.16" /></geometry>
+    </collision>
+  </link>
+
+  <joint name="steering3_joint" type="revolute">
+    <origin xyz="0.34672 -0.2949 0.041107" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child  link="steering3_Link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="10.0" velocity="3.14" />
+    <dynamics damping="0.5" friction="0.1" />
+  </joint>
+
+  <link name="wheel3_Link">
+    <inertial>
+      <origin xyz="7.36648296047887E-06 -0.0803848440468392 5.34124097900518E-05"
+              rpy="0 0 0" />
+      <mass value="0.797124358814564" />
+      <inertia ixx="0.0016716395823324"
+               ixy="-1.92576199170693E-07"
+               ixz="-4.53656284342188E-10"
+               iyy="0.00309189998097647"
+               iyz="-2.93259388536966E-08"
+               izz="0.00167168540444045" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://ugv_rover/meshes/wheel3_Link.STL" />
+      </geometry>
+      <material name="wheel_blue"><color rgba="0.792157 0.819608 0.933333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.088 0" rpy="1.5708 0 0" />
+      <geometry><cylinder radius="0.088" length="0.06" /></geometry>
+    </collision>
+  </link>
+
+  <joint name="wheel3_joint" type="continuous">
+    <origin xyz="0.0450000000000194 0.0782000000000089 -0.153782934317826"
+            rpy="0 0 0" />
+    <parent link="steering3_Link" />
+    <child  link="wheel3_Link" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0.1" friction="0.05" />
+  </joint>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       REAR-LEFT MODULE  (steering4 / wheel4)
+  ═══════════════════════════════════════════════════════════ -->
+  <link name="steering4_Link">
+    <inertial>
+      <origin xyz="-0.0449923460366822 0.00843975033149558 -0.142652649529014"
+              rpy="0 0 0" />
+      <mass value="1.13974573582734" />
+      <inertia ixx="0.00203776866457583"
+               ixy="2.37294535625865E-07"
+               ixz="7.22960751967956E-11"
+               iyy="0.0034492480964037"
+               iyz="5.78848425817472E-05"
+               izz="0.00178774821786404" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://ugv_rover/meshes/steering4_Link.STL" />
+      </geometry>
+      <material name="light_blue"><color rgba="0.866667 0.909804 1.0 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.08" rpy="0 0 0" />
+      <geometry><box size="0.12 0.10 0.16" /></geometry>
+    </collision>
+  </link>
+
+  <joint name="steering4_joint" type="revolute">
+    <origin xyz="-0.34672 -0.2949 0.041107" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child  link="steering4_Link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="10.0" velocity="3.14" />
+    <dynamics damping="0.5" friction="0.1" />
+  </joint>
+
+  <link name="wheel4_Link">
+    <inertial>
+      <origin xyz="-7.35528682738185E-06 -0.080384844053227 6.27243207653866E-05"
+              rpy="0 0 0" />
+      <mass value="0.797124358880693" />
+      <inertia ixx="0.00167163958264745"
+               ixy="1.92378400705008E-07"
+               ixz="-4.53665549913098E-10"
+               iyy="0.0030918999814888"
+               iyz="2.93109700324236E-08"
+               izz="0.00167168540434971" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://ugv_rover/meshes/wheel4_Link.STL" />
+      </geometry>
+      <material name="wheel_blue"><color rgba="0.792157 0.819608 0.933333 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.088 0" rpy="1.5708 0 0" />
+      <geometry><cylinder radius="0.088" length="0.06" /></geometry>
+    </collision>
+  </link>
+
+  <joint name="wheel4_joint" type="continuous">
+    <origin xyz="-0.044999999999996 0.0782000000000004 -0.153782143621596"
+            rpy="0 0 0" />
+    <parent link="steering4_Link" />
+    <child  link="wheel4_Link" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0.1" friction="0.05" />
+  </joint>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SENSOR LINKS
+  ═══════════════════════════════════════════════════════════ -->
+  <link name="lidar_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="0.000001" ixy="0" ixz="0"
+               iyy="0.000001" iyz="0" izz="0.000001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><cylinder radius="0.05" length="0.05" /></geometry>
+      <material name="dark"><color rgba="0.1 0.1 0.1 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><cylinder radius="0.05" length="0.05" /></geometry>
+    </collision>
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <origin xyz="0 0 0.2" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child  link="lidar_link" />
+  </joint>
+
+  <link name="imu_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="0.000001" ixy="0" ixz="0"
+               iyy="0.000001" iyz="0" izz="0.000001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><box size="0.05 0.05 0.02" /></geometry>
+      <material name="blue_sensor"><color rgba="0 0.5 1 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><box size="0.05 0.05 0.02" /></geometry>
+    </collision>
+  </link>
+
+  <joint name="imu_joint" type="fixed">
+    <origin xyz="0 0 0.1" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child  link="imu_link" />
+  </joint>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       ROS2_CONTROL
+  ═══════════════════════════════════════════════════════════ -->
+  <ros2_control name="UGVRoverSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="steering1_joint">
+      <command_interface name="position">
+        <param name="min">-1.57</param>
+        <param name="max">1.57</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="steering2_joint">
+      <command_interface name="position">
+        <param name="min">-1.57</param>
+        <param name="max">1.57</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="steering3_joint">
+      <command_interface name="position">
+        <param name="min">-1.57</param>
+        <param name="max">1.57</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="steering4_joint">
+      <command_interface name="position">
+        <param name="min">-1.57</param>
+        <param name="max">1.57</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="wheel1_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="wheel2_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="wheel3_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="wheel4_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       GAZEBO PLUGINS
+  ═══════════════════════════════════════════════════════════ -->
+  <gazebo>
+    <plugin filename="gz_ros2_control-system"
+            name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>/home/pola-nasser13/simulation/ugv_rover/config/ros2_controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+  <!-- Wheel friction -->
+  <gazebo reference="wheel1_Link"><mu1>1.5</mu1><mu2>1.0</mu2></gazebo>
+  <gazebo reference="wheel2_Link"><mu1>1.5</mu1><mu2>1.0</mu2></gazebo>
+  <gazebo reference="wheel3_Link"><mu1>1.5</mu1><mu2>1.0</mu2></gazebo>
+  <gazebo reference="wheel4_Link"><mu1>1.5</mu1><mu2>1.0</mu2></gazebo>
+
+  <!-- IMU plugin – FIX: added <topic> so bridge can connect -->
+  <gazebo reference="imu_link">
+    <sensor name="imu_sensor" type="imu">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <topic>/imu/data</topic>
+      <gz_frame_id>imu_link</gz_frame_id>
+    </sensor>
+  </gazebo>
+
+  <!-- LiDAR plugin – FIX: "ray" → "gpu_lidar", added <topic> and <gz_frame_id> -->
+  <gazebo reference="lidar_link">
+    <sensor name="lidar_sensor" type="gpu_lidar">
+      <always_on>true</always_on>
+      <update_rate>10</update_rate>
+      <topic>/scan</topic>
+      <gz_frame_id>lidar_link</gz_frame_id>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>10.0</max>
+        </range>
+      </ray>
+    </sensor>
+  </gazebo>
+
+</robot>

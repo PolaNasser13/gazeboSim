@@ -1,0 +1,9 @@
+controller_joint_names:
+  - steering1_joint
+  - wheel1_joint
+  - steering2_joint
+  - wheel2_joint
+  - steering3_joint
+  - wheel3_joint
+  - steering4_joint
+  - wheel4_joint

@@ -1,0 +1,56 @@
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/pola-nasser13/simulation/build/ugv_rover
+-- Install configuration: ""
+-- Execute custom install script
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/launch/display.launch.py
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/launch/gazebo_launch.py
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/urdf/Initial assembly URDF2 .SLDASM.csv
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/urdf/ugv_rover.urdf
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/base_link.STL
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/steering1_Link.STL
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/steering2_Link.STL
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/steering3_Link.STL
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/steering4_Link.STL
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/wheel1_Link.STL
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/wheel2_Link.STL
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/wheel3_Link.STL
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/wheel4_Link.STL
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/config/display.rviz
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/config/joint_names_Initial assembly URDF2 .SLDASM.yaml
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/config/nav2_costmap.yaml
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/config/nav2_mppi_params.yaml
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/config/ros2_controllers.yaml
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/lib/ugv_rover/gazebo_launch.py
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/lib/ugv_rover/display.launch.py
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/lib/ugv_rover/ugv_cmd_vel_bridge.py
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ament_index/resource_index/package_run_dependencies/ugv_rover
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ament_index/resource_index/parent_prefix_path/ugv_rover
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/environment/ament_prefix_path.sh
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/environment/ament_prefix_path.dsv
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/environment/path.sh
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/environment/path.dsv
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/local_setup.bash
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/local_setup.sh
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/local_setup.zsh
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/local_setup.dsv
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/package.dsv
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ament_index/resource_index/packages/ugv_rover
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/cmake/ugv_roverConfig.cmake
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/cmake/ugv_roverConfig-version.cmake
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/package.xml

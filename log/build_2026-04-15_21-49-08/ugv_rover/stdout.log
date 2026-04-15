@@ -1,0 +1,38 @@
+-- Install configuration: ""
+-- Execute custom install script
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/launch/display.launch.py
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/launch/gazebo_launch.py
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/urdf/Initial assembly URDF2 .SLDASM.csv
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/urdf/ugv_rover.urdf
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/base_link.STL
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/steering1_Link.STL
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/steering2_Link.STL
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/steering3_Link.STL
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/steering4_Link.STL
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/wheel1_Link.STL
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/wheel2_Link.STL
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/wheel3_Link.STL
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/meshes/wheel4_Link.STL
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/config/display.rviz
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/config/joint_names_Initial assembly URDF2 .SLDASM.yaml
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/config/nav2_costmap.yaml
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/config/nav2_mppi_params.yaml
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/config/ros2_controllers.yaml
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/lib/ugv_rover/gazebo_launch.py
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/lib/ugv_rover/display.launch.py
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/lib/ugv_rover/ugv_cmd_vel_bridge.py
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ament_index/resource_index/package_run_dependencies/ugv_rover
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ament_index/resource_index/parent_prefix_path/ugv_rover
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/environment/ament_prefix_path.sh
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/environment/ament_prefix_path.dsv
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/environment/path.sh
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/environment/path.dsv
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/local_setup.bash
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/local_setup.sh
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/local_setup.zsh
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/local_setup.dsv
+-- Symlinking: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/package.dsv
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ament_index/resource_index/packages/ugv_rover
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/cmake/ugv_roverConfig.cmake
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/cmake/ugv_roverConfig-version.cmake
+-- Up-to-date symlink: /home/pola-nasser13/simulation/install/ugv_rover/share/ugv_rover/package.xml

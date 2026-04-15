@@ -1,0 +1,534 @@
+#VRML_SIM R2025a utf8
+# license: Apache License 2.0
+# license url: http://www.apache.org/licenses/LICENSE-2.0
+
+PROTO ugv_rover [
+  field  SFVec3f     translation     0 0 0
+  field  SFRotation  rotation        0 0 1 0
+  field  SFString    name            "Initial assembly URDF2 .SLDASM"
+  field  SFString    controller      "<extern>"
+  field  MFString    controllerArgs  []
+  field  SFString    customData      ""
+  field  SFBool      supervisor      FALSE
+  field  SFBool      synchronization TRUE
+  field  SFBool      selfCollision   FALSE
+]
+{
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    controller IS controller
+    controllerArgs IS controllerArgs
+    customData IS customData
+    supervisor IS supervisor
+    synchronization IS synchronization
+    selfCollision IS selfCollision
+    children [
+
+      Shape {
+        appearance DEF base_link_material PBRAppearance {
+          baseColor 0.752941 0.752941 0.752941
+          roughness 1.000000
+          metalness 0
+        }
+        geometry DEF base_link Mesh {
+          url "/home/ali-elkashef/test_urdf_ws/src/ugv_rover/meshes/base_link.STL"
+        }
+        castShadows FALSE
+      }
+
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          axis 0 0 1
+          anchor 0.346720 0.294900 0.041107
+          dampingConstant 0.5
+          springConstant 1.0
+        }
+        device [
+          RotationalMotor {
+            name "steering1_joint"
+            minPosition -1.57
+            maxPosition 1.57
+            maxTorque 10000
+          }
+          PositionSensor {
+            name "steering1_joint_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation 0.346720 0.294900 0.041107
+          children [
+            Shape {
+              appearance DEF steering1_Link_material PBRAppearance {
+                baseColor 0.752941 0.752941 0.752941
+                roughness 1.000000
+                metalness 0
+              }
+              geometry Mesh {
+                url "/home/ali-elkashef/test_urdf_ws/src/ugv_rover/meshes/steering1_Link.STL"
+              }
+              castShadows FALSE
+            }
+            HingeJoint {
+              jointParameters HingeJointParameters {
+                axis 0 1 0
+                anchor 0.045000 -0.078200 -0.153785
+                dampingConstant 0.1
+              }
+              device [
+                RotationalMotor {
+                  name "wheel1_joint"
+                  maxTorque 10000
+                }
+                PositionSensor {
+                  name "wheel1_joint_sensor"
+                }
+              ]
+              endPoint Solid {
+                translation 0.045000 -0.078200 -0.153785
+                children [
+                  Shape {
+                    appearance DEF wheel1_Link_material PBRAppearance {
+                      baseColor 0.792157 0.819608 0.933333
+                      roughness 1.000000
+                      metalness 0
+                    }
+                    geometry Mesh {
+                      url "/home/ali-elkashef/test_urdf_ws/src/ugv_rover/meshes/wheel1_Link.STL"
+                    }
+                    castShadows FALSE
+                  }
+                ]
+                name "wheel1_Link"
+                boundingObject Transform {
+                  translation 0 0.08 0
+                  children [
+                    Sphere {
+                      radius 0.088
+                    }
+                  ]
+                }
+                physics Physics {
+                  density -1
+                  mass 0.797124
+                  centerOfMass [ 0.000007 0.080385 0.000065 ]
+                  inertiaMatrix [
+                    1.671640e-03 3.091900e-03 1.671685e-03
+                    1.923784e-07 4.537695e-10 -2.931086e-08
+                  ]
+                }
+              }
+            }
+          ]
+          name "steering1_Link"
+          boundingObject Box {
+            size 0.05 0.05 0.05
+          }
+          physics Physics {
+            density -1
+            mass 1.139746
+            centerOfMass [ 0.044992 -0.008440 -0.142653 ]
+            inertiaMatrix [
+              2.037769e-03 3.449248e-03 1.787748e-03
+              2.372945e-07 -7.219210e-11 -5.788484e-05
+            ]
+          }
+        }
+      }
+
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          axis 0 0 1
+          anchor -0.346720 0.294900 0.041107
+          dampingConstant 0.5
+          springConstant 1.0
+        }
+        device [
+          RotationalMotor {
+            name "steering2_joint"
+            minPosition -1.57
+            maxPosition 1.57
+            maxTorque 10000
+          }
+          PositionSensor {
+            name "steering2_joint_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation -0.346720 0.294900 0.041107
+          children [
+            Shape {
+              appearance DEF steering2_Link_material PBRAppearance {
+                baseColor 0.752941 0.752941 0.752941
+                roughness 1.000000
+                metalness 0
+              }
+              geometry Mesh {
+                url "/home/ali-elkashef/test_urdf_ws/src/ugv_rover/meshes/steering2_Link.STL"
+              }
+              castShadows FALSE
+            }
+            HingeJoint {
+              jointParameters HingeJointParameters {
+                axis 0 1 0
+                anchor -0.045000 -0.078200 -0.153784
+                dampingConstant 0.1
+              }
+              device [
+                RotationalMotor {
+                  name "wheel2_joint"
+                  maxTorque 10000
+                }
+                PositionSensor {
+                  name "wheel2_joint_sensor"
+                }
+              ]
+              endPoint Solid {
+                translation -0.045000 -0.078200 -0.153784
+                children [
+                  Shape {
+                    appearance DEF wheel2_Link_material PBRAppearance {
+                      baseColor 0.792157 0.819608 0.933333
+                      roughness 1.000000
+                      metalness 0
+                    }
+                    geometry Mesh {
+                      url "/home/ali-elkashef/test_urdf_ws/src/ugv_rover/meshes/wheel2_Link.STL"
+                    }
+                    castShadows FALSE
+                  }
+                ]
+                name "wheel2_Link"
+                boundingObject Transform {
+                  translation 0 0.08 0
+                  children [
+                    Sphere {
+                      radius 0.088
+                    }
+                  ]
+                }
+                physics Physics {
+                  density -1
+                  mass 0.797124
+                  centerOfMass [ -0.000007 0.080385 0.000054 ]
+                  inertiaMatrix [
+                    1.671640e-03 3.091900e-03 1.671685e-03
+                    -1.923784e-07 4.539514e-10 2.931054e-08
+                  ]
+                }
+              }
+            }
+          ]
+          name "steering2_Link"
+          boundingObject Box {
+            size 0.05 0.05 0.05
+          }
+          physics Physics {
+            density -1
+            mass 1.139746
+            centerOfMass [ -0.044992 -0.008445 -0.142660 ]
+            inertiaMatrix [
+              2.037769e-03 3.449248e-03 1.787748e-03
+              -2.379692e-07 1.098080e-09 -5.779444e-05
+            ]
+          }
+        }
+      }
+
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          axis 0 0 1
+          anchor 0.346720 -0.294900 0.041107
+          dampingConstant 0.5
+          springConstant 1.0
+        }
+        device [
+          RotationalMotor {
+            name "steering3_joint"
+            minPosition -1.57
+            maxPosition 1.57
+            maxTorque 10000
+          }
+          PositionSensor {
+            name "steering3_joint_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation 0.346720 -0.294900 0.041107
+          children [
+            Shape {
+              appearance DEF steering3_Link_material PBRAppearance {
+                baseColor 0.866667 0.909804 1.000000
+                roughness 1.000000
+                metalness 0
+              }
+              geometry Mesh {
+                url "/home/ali-elkashef/test_urdf_ws/src/ugv_rover/meshes/steering3_Link.STL"
+              }
+              castShadows FALSE
+            }
+            HingeJoint {
+              jointParameters HingeJointParameters {
+                axis 0 -1 0
+                anchor 0.045000 0.078200 -0.153783
+                dampingConstant 0.1
+              }
+              device [
+                RotationalMotor {
+                  name "wheel3_joint"
+                  maxTorque 10000
+                }
+                PositionSensor {
+                  name "wheel3_joint_sensor"
+                }
+              ]
+              endPoint Solid {
+                translation 0.045000 0.078200 -0.153783
+                children [
+                  Shape {
+                    appearance DEF wheel3_Link_material PBRAppearance {
+                      baseColor 0.792157 0.819608 0.933333
+                      roughness 1.000000
+                      metalness 0
+                    }
+                    geometry Mesh {
+                      url "/home/ali-elkashef/test_urdf_ws/src/ugv_rover/meshes/wheel3_Link.STL"
+                    }
+                    castShadows FALSE
+                  }
+                ]
+                name "wheel3_Link"
+                boundingObject Transform {
+                  translation 0 -0.08 0
+                  children [
+                    Sphere {
+                      radius 0.088
+                    }
+                  ]
+                }
+                physics Physics {
+                  density -1
+                  mass 0.797124
+                  centerOfMass [ 0.000007 -0.080385 0.000053 ]
+                  inertiaMatrix [
+                    1.671640e-03 3.091900e-03 1.671685e-03
+                    -1.925762e-07 -4.536563e-10 -2.932594e-08
+                  ]
+                }
+              }
+            }
+          ]
+          name "steering3_Link"
+          boundingObject Box {
+            size 0.05 0.05 0.05
+          }
+          physics Physics {
+            density -1
+            mass 1.139746
+            centerOfMass [ 0.044992 0.008445 -0.142660 ]
+            inertiaMatrix [
+              2.037769e-03 3.449248e-03 1.787748e-03
+              -2.379692e-07 -1.097791e-09 5.779444e-05
+            ]
+          }
+        }
+      }
+
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          axis 0 0 1
+          anchor -0.346720 -0.294900 0.041107
+          dampingConstant 0.5
+          springConstant 1.0
+        }
+        device [
+          RotationalMotor {
+            name "steering4_joint"
+            minPosition -1.57
+            maxPosition 1.57
+            maxTorque 10000
+          }
+          PositionSensor {
+            name "steering4_joint_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation -0.346720 -0.294900 0.041107
+          children [
+            Shape {
+              appearance DEF steering4_Link_material PBRAppearance {
+                baseColor 0.866667 0.909804 1.000000
+                roughness 1.000000
+                metalness 0
+              }
+              geometry Mesh {
+                url "/home/ali-elkashef/test_urdf_ws/src/ugv_rover/meshes/steering4_Link.STL"
+              }
+              castShadows FALSE
+            }
+            HingeJoint {
+              jointParameters HingeJointParameters {
+                axis 0 -1 0
+                anchor -0.045000 0.078200 -0.153782
+                dampingConstant 0.1
+              }
+              device [
+                RotationalMotor {
+                  name "wheel_joint"
+                  maxTorque 10000
+                }
+                PositionSensor {
+                  name "wheel_joint_sensor"
+                }
+              ]
+              endPoint Solid {
+                translation -0.045000 0.078200 -0.153782
+                children [
+                  Shape {
+                    appearance DEF wheel4_Link_material PBRAppearance {
+                      baseColor 0.792157 0.819608 0.933333
+                      roughness 1.000000
+                      metalness 0
+                    }
+                    geometry Mesh {
+                      url "/home/ali-elkashef/test_urdf_ws/src/ugv_rover/meshes/wheel4_Link.STL"
+                    }
+                    castShadows FALSE
+                  }
+                ]
+                name "wheel4_Link"
+                boundingObject Transform {
+                  translation 0 -0.08 0
+                  children [
+                    Sphere {
+                      radius 0.088
+                    }
+                  ]
+                }
+                physics Physics {
+                  density -1
+                  mass 0.797124
+                  centerOfMass [ -0.000007 -0.080385 0.000063 ]
+                  inertiaMatrix [
+                    1.671640e-03 3.091900e-03 1.671685e-03
+                    1.923784e-07 -4.536655e-10 2.931097e-08
+                  ]
+                }
+              }
+            }
+          ]
+          name "steering4_Link"
+          boundingObject Box {
+            size 0.05 0.05 0.05
+          }
+          physics Physics {
+            density -1
+            mass 1.139746
+            centerOfMass [ -0.044992 0.008440 -0.142653 ]
+            inertiaMatrix [
+              2.037769e-03 3.449248e-03 1.787748e-03
+              2.372945e-07 7.229608e-11 5.788484e-05
+            ]
+          }
+        }
+      }
+
+      Solid {
+        translation 0 0 0.200000
+        children [
+          Lidar {
+            name "laser"
+            horizontalResolution 360
+            fieldOfView 6.28
+            numberOfLayers 1
+            maxRange 10
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.1 0.1 0.1
+              roughness 1.000000
+              metalness 0
+            }
+            geometry Cylinder {
+              radius 0.05
+              height 0.05
+            }
+            castShadows FALSE
+          }
+        ]
+        name "lidar_link"
+        boundingObject Cylinder {
+          radius 0.05
+          height 0.05
+        }
+        physics Physics {
+          density -1
+          mass 0.100000
+          centerOfMass [ 0 0 0 ]
+          inertiaMatrix [
+            1e-06 1e-06 1e-06
+            0 0 0
+          ]
+        }
+      }
+
+      Solid {
+        translation 0 0 0.100000
+        children [
+          InertialUnit {
+            name "imu inertial_unit"
+          }
+          Gyro {
+            name "imu gyro"
+          }
+          Accelerometer {
+            name "imu accelerometer"
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0 0.5 1
+              roughness 1.000000
+              metalness 0
+            }
+            geometry Box {
+              size 0.05 0.05 0.02
+            }
+            castShadows FALSE
+          }
+        ]
+        name "imu_link"
+        boundingObject Box {
+          size 0.05 0.05 0.02
+        }
+        physics Physics {
+          density -1
+          mass 0.050000
+          centerOfMass [ 0 0 0 ]
+          inertiaMatrix [
+            1e-06 1e-06 1e-06
+            0 0 0
+          ]
+        }
+      }
+
+    ]
+    name IS name
+    boundingObject Transform {
+      translation 0 0 0.108
+      children [
+        Box {
+          size 0.70 0.60 0.20
+        }
+      ]
+    }
+    physics Physics {
+      density -1
+      mass 17.965614
+      centerOfMass [ 0.006513 -0.000001 0.108010 ]
+      inertiaMatrix [
+        9.286962e-02 7.187177e-02 1.320921e-01
+        2.141172e-07 2.181835e-03 -1.902785e-08
+      ]
+    }
+  }
+}
